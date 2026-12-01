@@ -181,3 +181,71 @@ textarea:focus-visible {
  .social-link-row{min-height:42px}
  .contact-social .social-link-row{min-height:40px}
 }
+
+
+/* EXPERIENCIA SOCIAL Y MOVIMIENTO — EfectoManu */
+.social-rail{position:fixed;z-index:30;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;padding:13px 8px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--border);border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.social-rail-label{writing-mode:vertical-rl;transform:rotate(180deg);font:600 8px "Space Grotesk",sans-serif;letter-spacing:.16em;color:var(--muted);margin-bottom:3px}
+.social-rail a{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--ink);position:relative;transition:background .25s,color .25s,transform .25s}
+.social-rail a:hover,.social-rail a:focus-visible{background:var(--yellow);color:#111;transform:scale(1.1)}
+.social-rail svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.social-rail svg .social-fill{fill:currentColor;stroke:none}
+.social-rail a span{position:absolute;left:calc(100% + 12px);top:50%;transform:translate(-5px,-50%);padding:6px 9px;border-radius:5px;background:var(--ink);color:var(--bg);font:500 11px "Space Grotesk",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.social-rail a:hover span,.social-rail a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media(max-width:760px){
+  .social-rail{left:50%;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);flex-direction:row;gap:8px;padding:7px 10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 90%,transparent)}
+  .social-rail-label{writing-mode:initial;transform:none;font-size:7px;letter-spacing:.1em;margin:0 3px 0 1px}
+  .social-rail a{width:40px;height:40px}
+  .social-rail a span{display:none}
+  body{padding-bottom:76px}
+  .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:22px;min-height:calc(100svh - 104px);padding:clamp(26px,7vh,64px) clamp(20px,6vw,32px);margin-top:14px;margin-bottom:42px;overflow:hidden;border-radius:16px;background:#101827;color:#f5f3ea}
+  .hero-media{position:absolute;z-index:-2;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;border-radius:0;box-shadow:none;opacity:.48}
+  .hero-video{object-fit:cover;filter:saturate(.88) contrast(1.08)}
+  .hero-media:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(8,15,29,.9),rgba(8,15,29,.35)),linear-gradient(0deg,rgba(8,15,29,.72),transparent 65%);pointer-events:none}
+  .hero-media:after{display:none}
+  .hero-copy{position:relative;z-index:2;padding:0;max-width:620px}
+  .hero .eyebrow{color:#e3b51a;margin-bottom:20px}
+  .hero h1{font-size:clamp(43px,11.5vw,68px);line-height:.99;letter-spacing:-.065em;color:#f5f3ea}
+  .hero h1 span:after{z-index:0;bottom:-1px;height:6px}
+  .hero-description{font-size:15px;line-height:1.65;color:#e1e5ee;max-width:34ch;margin:19px 0 0}
+  .hero-actions{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px}
+  .hero-actions .button{width:100%;min-height:48px;padding:11px 12px;font-size:12px}
+  .hero-index{position:relative;z-index:2;margin:3px 0 0;color:#d1d7e2;font-size:9px;justify-content:space-between;gap:10px}
+  .hero-index span:first-child{color:#f5f3ea}
+  .home-work-section .section-heading{display:flex;align-items:flex-end;gap:12px}
+  .home-work-section .section-heading h2{max-width:15ch}
+  .carousel-heading-actions{gap:10px}
+  .carousel-controls{display:none}
+  .home-carousel{grid-auto-columns:minmax(78%,86%);gap:14px;margin-right:-18px;padding-right:18px;scroll-snap-type:x mandatory;scroll-padding-inline:4px}
+  .home-slide{border-radius:12px}
+  .home-slide .card-image{aspect-ratio:16/10}
+  .home-slide .card-body{padding:17px}
+  .home-slide .card-body h3{font-size:21px}
+  .home-slide .card-body p{font-size:14px;line-height:1.6}
+  .carousel-hint{font-size:9px;letter-spacing:.12em}
+  .lab-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .lab-card{min-height:205px;padding:15px 12px}
+  .lab-card h3{font-size:18px}
+  .lab-card p{font-size:12px;line-height:1.5}
+  .lab-icon{width:32px;height:32px}
+  .lab-icon svg{width:21px;height:21px}
+  .contact-inner{position:relative;overflow:hidden;min-height:290px;justify-content:center}
+  .contact-inner:after{content:"EM";position:absolute;right:-12px;bottom:-44px;font:400 clamp(120px,34vw,210px)/1 "Lilita One",sans-serif;color:rgba(255,255,255,.1);pointer-events:none}
+  .contact-inner>*{position:relative;z-index:1}
+}
+@media(max-width:420px){
+  .hero-actions{grid-template-columns:1fr}
+  .lab-grid{grid-template-columns:1fr}
+  .lab-card{min-height:150px;padding:18px}
+  .lab-card h3{font-size:21px}
+  .lab-card p{font-size:14px}
+  .home-work-section .section-heading{display:block}
+  .carousel-heading-actions{margin-top:13px}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:760px){
+  .hero-copy,.hero-actions,.hero-index{animation:em-mobile-rise .75s cubic-bezier(.2,.7,.2,1) both}
+  .hero-actions{animation-delay:.12s}
+  .hero-index{animation-delay:.22s}
+  @keyframes em-mobile-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){.social-rail a,.social-rail a span{transition:none!important}}
