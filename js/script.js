@@ -204,4 +204,23 @@
       carousel.scrollBy({ left: direction * distance, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   });
+
+  // Accesos sociales persistentes: rail lateral en escritorio y dock compacto en móvil.
+  if (!document.querySelector('.social-rail')) {
+    const socialRail = document.createElement('nav');
+    socialRail.className = 'social-rail';
+    socialRail.setAttribute('aria-label', 'Redes sociales de EfectoManu');
+    socialRail.innerHTML = `
+      <span class="social-rail-label">SÍGUEME</span>
+      <a href="https://www.instagram.com/efectomanu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de EfectoManu" title="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.7" r="1"/></svg><span>Instagram</span>
+      </a>
+      <a href="https://www.tiktok.com/@efectomanu" target="_blank" rel="noopener noreferrer" aria-label="TikTok de EfectoManu" title="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="social-fill" d="M14 3h3c.2 2 1.3 3.6 3.5 4.2v3.1a9 9 0 0 1-3.5-1.2v6.3a6.4 6.4 0 1 1-6.4-6.4c.4 0 .8 0 1.2.1v3.3a3.2 3.2 0 1 0 2.2 3V3Z"/></svg><span>TikTok</span>
+      </a>
+      <a href="https://www.youtube.com/@efectomanu" target="_blank" rel="noopener noreferrer" aria-label="YouTube de EfectoManu" title="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="social-fill" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.5 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-3.8 31 31 0 0 0-.5-3.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"/></svg><span>YouTube</span>
+      </a>`;
+    document.body.append(socialRail);
+  }
 })();
