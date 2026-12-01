@@ -225,7 +225,7 @@
   }
 
 
-  // Barra de navegación flotante construida desde el menú principal.
+  // Navegación flotante minimalista: tres opciones visibles en móvil.
   const header = document.querySelector('.site-header');
   const primaryNav = document.querySelector('.main-nav');
   if (header && primaryNav && !document.querySelector('.floating-nav')) {
@@ -240,62 +240,45 @@
       item.removeAttribute('aria-current');
       track.append(item);
     });
-    // En móvil, triplica el recorrido para crear una cinta circular que nunca termina.
-    const originalItems = Array.from(track.children);
-    const loopCopies = document.createElement('div');
-    loopCopies.className = 'floating-nav-loop-copy';
-    originalItems.forEach((item) => {
-      const copy = item.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      copy.setAttribute('tabindex', '-1');
-      copy.querySelectorAll('*').forEach((child) => child.setAttribute('tabindex', '-1'));
-      loopCopies.append(copy);
-    });
-    const secondCopies = loopCopies.cloneNode(true);
-    secondCopies.querySelectorAll('a').forEach((link) => link.setAttribute('tabindex', '-1'));
-    track.append(...Array.from(loopCopies.children), ...Array.from(secondCopies.children));
     floating.append(track);
     document.body.append(floating);
-    let loopSegment = 0;
-    let recentering = false;
-    const centerLoop = () => {
-      if (window.matchMedia('(max-width: 760px)').matches) {
-        loopSegment = track.scrollWidth / 3;
-        track.scrollLeft = loopSegment;
-      } else {
-        track.scrollLeft = 0;
+
+    const updateCenter = () => {
+      if (!window.matchMedia('(max-width: 760px)').matches) {
+        track.querySelectorAll('a').forEach((link) => link.classList.remove('is-center'));
+        return;
       }
-    };
-    const updateCenterItem = () => {
-      if (!window.matchMedia('(max-width: 760px)').matches) return;
-      const centerX = track.getBoundingClientRect().left + track.clientWidth / 2;
-      let nearest = null, nearestDistance = Infinity;
+      const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+      let nearest = null, distance = Infinity;
       track.querySelectorAll('a').forEach((link) => {
         const rect = link.getBoundingClientRect();
-        const distance = Math.abs((rect.left + rect.width / 2) - centerX);
-        link.classList.toggle('is-center', distance < nearestDistance);
-        if (distance < nearestDistance) { nearest = link; nearestDistance = distance; }
+        const d = Math.abs(rect.left + rect.width / 2 - center);
+        if (d < distance) { distance = d; nearest = link; }
       });
       track.querySelectorAll('a').forEach((link) => link.classList.toggle('is-center', link === nearest));
     };
+    let centerTick = false;
     track.addEventListener('scroll', () => {
-      updateCenterItem();
-      if (!window.matchMedia('(max-width: 760px)').matches || !loopSegment || recentering) return;
-      if (track.scrollLeft < loopSegment * .5) {
-        recentering = true;
-        track.scrollLeft += loopSegment;
-        recentering = false;
-      } else if (track.scrollLeft > loopSegment * 1.5) {
-        recentering = true;
-        track.scrollLeft -= loopSegment;
-        recentering = false;
-      }
+      if (centerTick) return;
+      centerTick = true;
+      requestAnimationFrame(() => { updateCenter(); centerTick = false; });
     }, { passive: true });
+    const centerActive = () => {
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        const current = window.location.pathname.split('/').pop() || 'index.html';
+        const active = Array.from(track.querySelectorAll('a')).find((link) => {
+          const href = link.getAttribute('href') || '';
+          return href.startsWith('#') ? current === 'index.html' : href.split('/').pop() === current;
+        });
+        if (active) track.scrollLeft = active.offsetLeft - (track.clientWidth - active.offsetWidth) / 2;
+      }
+      updateCenter();
+    };
     floating.addEventListener('click', (event) => {
       if (event.target.closest('a')) floating.classList.remove('is-visible');
     });
-    window.addEventListener('resize', () => { centerLoop(); updateCenterItem(); }, { passive: true });
-    requestAnimationFrame(() => { centerLoop(); updateCenterItem(); });
+    window.addEventListener('resize', centerActive, { passive: true });
+    requestAnimationFrame(centerActive);
     const updateFloating = () => {
       floating.classList.toggle('is-visible', window.scrollY > Math.max(110, header.offsetHeight * .65));
       const current = window.location.pathname.split('/').pop() || 'index.html';
@@ -305,7 +288,7 @@
         if (active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
-      updateCenterItem();
+      updateCenter();
     };
     window.addEventListener('scroll', updateFloating, { passive: true });
     updateFloating();
