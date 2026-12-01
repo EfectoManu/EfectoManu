@@ -266,7 +266,20 @@
         track.scrollLeft = 0;
       }
     };
+    const updateCenterItem = () => {
+      if (!window.matchMedia('(max-width: 760px)').matches) return;
+      const centerX = track.getBoundingClientRect().left + track.clientWidth / 2;
+      let nearest = null, nearestDistance = Infinity;
+      track.querySelectorAll('a').forEach((link) => {
+        const rect = link.getBoundingClientRect();
+        const distance = Math.abs((rect.left + rect.width / 2) - centerX);
+        link.classList.toggle('is-center', distance < nearestDistance);
+        if (distance < nearestDistance) { nearest = link; nearestDistance = distance; }
+      });
+      track.querySelectorAll('a').forEach((link) => link.classList.toggle('is-center', link === nearest));
+    };
     track.addEventListener('scroll', () => {
+      updateCenterItem();
       if (!window.matchMedia('(max-width: 760px)').matches || !loopSegment || recentering) return;
       if (track.scrollLeft < loopSegment * .5) {
         recentering = true;
@@ -281,8 +294,8 @@
     floating.addEventListener('click', (event) => {
       if (event.target.closest('a')) floating.classList.remove('is-visible');
     });
-    window.addEventListener('resize', centerLoop, { passive: true });
-    requestAnimationFrame(centerLoop);
+    window.addEventListener('resize', () => { centerLoop(); updateCenterItem(); }, { passive: true });
+    requestAnimationFrame(() => { centerLoop(); updateCenterItem(); });
     const updateFloating = () => {
       floating.classList.toggle('is-visible', window.scrollY > Math.max(110, header.offsetHeight * .65));
       const current = window.location.pathname.split('/').pop() || 'index.html';
@@ -292,6 +305,7 @@
         if (active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
+      updateCenterItem();
     };
     window.addEventListener('scroll', updateFloating, { passive: true });
     updateFloating();
