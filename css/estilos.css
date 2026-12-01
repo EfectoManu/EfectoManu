@@ -249,3 +249,26 @@ textarea:focus-visible {
   @keyframes em-mobile-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(prefers-reduced-motion:reduce){.social-rail a,.social-rail a span{transition:none!important}}
+
+
+/* Navegación flotante glass: accesible, horizontal y persistente durante el recorrido */
+.floating-nav{position:fixed;z-index:40;top:14px;left:50%;width:min( min(920px, calc(100vw - 40px)), 920px);transform:translate(-50%,-22px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,transform .28s ease,visibility .28s;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid color-mix(in srgb,var(--border) 78%,transparent);border-radius:999px;box-shadow:0 12px 38px rgba(0,0,0,.14);backdrop-filter:blur(20px) saturate(1.35);-webkit-backdrop-filter:blur(20px) saturate(1.35);padding:7px}
+.floating-nav.is-visible{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
+.floating-nav-track{display:flex;align-items:center;justify-content:center;gap:4px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
+.floating-nav-track::-webkit-scrollbar{display:none}
+.floating-nav .nav-link{flex:0 0 auto;padding:10px 13px;border-radius:999px;font:500 12px/1.2 "Space Grotesk",sans-serif;color:var(--ink)}
+.floating-nav .nav-link:after{display:none}
+.floating-nav .nav-link:hover,.floating-nav .nav-link:focus-visible{background:var(--section);outline:none}
+.floating-nav .nav-link[aria-current="page"]{background:var(--yellow);color:#111}
+.em-reveal{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .82s cubic-bezier(.2,.7,.2,1)}
+.em-reveal.is-in-view{opacity:1;transform:translateY(0) scale(1)}
+.work-card.em-reveal,.lab-card.em-reveal{transition:opacity .72s ease,transform .82s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+@media(max-width:760px){
+ .floating-nav{top:max(9px,env(safe-area-inset-top));width:calc(100vw - 22px);padding:6px;border-radius:18px}
+ .floating-nav-track{justify-content:flex-start;gap:3px}
+ .floating-nav .nav-link{font-size:11px;padding:11px 12px}
+ .em-reveal{transform:translateY(20px) scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){
+ .floating-nav,.em-reveal,.em-reveal.is-in-view{transition:none!important;transform:none!important;opacity:1!important;visibility:visible!important}
+}
