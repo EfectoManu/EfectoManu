@@ -225,7 +225,7 @@
   }
 
 
-  // Navegación flotante minimalista: tres opciones visibles en móvil.
+  // Barra de navegación flotante construida desde el menú principal.
   const header = document.querySelector('.site-header');
   const primaryNav = document.querySelector('.main-nav');
   if (header && primaryNav && !document.querySelector('.floating-nav')) {
@@ -238,47 +238,11 @@
       const item = original.cloneNode(true);
       item.classList.remove('active');
       item.removeAttribute('aria-current');
+      item.addEventListener('click', () => floating.classList.remove('is-visible'));
       track.append(item);
     });
     floating.append(track);
     document.body.append(floating);
-
-    const updateCenter = () => {
-      if (!window.matchMedia('(max-width: 760px)').matches) {
-        track.querySelectorAll('a').forEach((link) => link.classList.remove('is-center'));
-        return;
-      }
-      const center = track.getBoundingClientRect().left + track.clientWidth / 2;
-      let nearest = null, distance = Infinity;
-      track.querySelectorAll('a').forEach((link) => {
-        const rect = link.getBoundingClientRect();
-        const d = Math.abs(rect.left + rect.width / 2 - center);
-        if (d < distance) { distance = d; nearest = link; }
-      });
-      track.querySelectorAll('a').forEach((link) => link.classList.toggle('is-center', link === nearest));
-    };
-    let centerTick = false;
-    track.addEventListener('scroll', () => {
-      if (centerTick) return;
-      centerTick = true;
-      requestAnimationFrame(() => { updateCenter(); centerTick = false; });
-    }, { passive: true });
-    const centerActive = () => {
-      if (window.matchMedia('(max-width: 760px)').matches) {
-        const current = window.location.pathname.split('/').pop() || 'index.html';
-        const active = Array.from(track.querySelectorAll('a')).find((link) => {
-          const href = link.getAttribute('href') || '';
-          return href.startsWith('#') ? current === 'index.html' : href.split('/').pop() === current;
-        });
-        if (active) track.scrollLeft = active.offsetLeft - (track.clientWidth - active.offsetWidth) / 2;
-      }
-      updateCenter();
-    };
-    floating.addEventListener('click', (event) => {
-      if (event.target.closest('a')) floating.classList.remove('is-visible');
-    });
-    window.addEventListener('resize', centerActive, { passive: true });
-    requestAnimationFrame(centerActive);
     const updateFloating = () => {
       floating.classList.toggle('is-visible', window.scrollY > Math.max(110, header.offsetHeight * .65));
       const current = window.location.pathname.split('/').pop() || 'index.html';
@@ -288,7 +252,6 @@
         if (active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
-      updateCenter();
     };
     window.addEventListener('scroll', updateFloating, { passive: true });
     updateFloating();
