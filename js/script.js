@@ -253,7 +253,7 @@
     });
     const secondCopies = loopCopies.cloneNode(true);
     secondCopies.querySelectorAll('a').forEach((link) => link.setAttribute('tabindex', '-1'));
-    track.append(...Array.from(loopCopies.children), ...originalItems.map((item) => item.cloneNode(true)), ...Array.from(secondCopies.children));
+    track.append(...Array.from(loopCopies.children), ...Array.from(secondCopies.children));
     floating.append(track);
     document.body.append(floating);
     let loopSegment = 0;
