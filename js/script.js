@@ -211,7 +211,7 @@
     socialRail.className = 'social-rail';
     socialRail.setAttribute('aria-label', 'Redes sociales de EfectoManu');
     socialRail.innerHTML = `
-      <span class="social-rail-label">SÍGUEME</span>
+      
       <a href="https://www.instagram.com/efectomanu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de EfectoManu" title="Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.7" r="1"/></svg><span>Instagram</span>
       </a>
