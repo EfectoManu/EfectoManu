@@ -223,4 +223,82 @@
       </a>`;
     document.body.append(socialRail);
   }
+
+
+  // Barra de navegación flotante construida desde el menú principal.
+  const header = document.querySelector('.site-header');
+  const primaryNav = document.querySelector('.main-nav');
+  if (header && primaryNav && !document.querySelector('.floating-nav')) {
+    const floating = document.createElement('nav');
+    floating.className = 'floating-nav';
+    floating.setAttribute('aria-label', 'Explorar EfectoManu');
+    const track = document.createElement('div');
+    track.className = 'floating-nav-track';
+    primaryNav.querySelectorAll('a.nav-link').forEach((original) => {
+      const item = original.cloneNode(true);
+      item.classList.remove('active');
+      item.removeAttribute('aria-current');
+      item.addEventListener('click', () => floating.classList.remove('is-visible'));
+      track.append(item);
+    });
+    floating.append(track);
+    document.body.append(floating);
+    const updateFloating = () => {
+      floating.classList.toggle('is-visible', window.scrollY > Math.max(110, header.offsetHeight * .65));
+      const current = window.location.pathname.split('/').pop() || 'index.html';
+      track.querySelectorAll('a').forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        const active = href.startsWith('#') ? current === 'index.html' && window.scrollY < 500 : href.split('/').pop() === current;
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', updateFloating, { passive: true });
+    updateFloating();
+  }
+
+  // Indicador de progreso del recorrido.
+  if (!document.querySelector('.scroll-progress')) {
+    const progress = document.createElement('div');
+    progress.className = 'scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    progress.innerHTML = '<span></span>';
+    document.body.append(progress);
+    const fill = progress.firstElementChild;
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  }
+
+  // Revelado con profundidad y parallax sutil en la portada móvil.
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('main section, .work-card, .lab-card, .contact-inner, .site-footer');
+    targets.forEach((node) => node.classList.add('em-reveal'));
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-in-view'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
+    targets.forEach((node) => observer.observe(node));
+    const heroMedia = document.querySelector('.hero-media');
+    if (heroMedia && window.matchMedia('(max-width: 760px)').matches) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          heroMedia.style.transform = 'translate3d(0,' + Math.min(window.scrollY, window.innerHeight) * .12 + 'px,0) scale(1.035)';
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  }
+
 })();
