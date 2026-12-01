@@ -403,3 +403,70 @@ textarea:focus-visible {
 @media(prefers-reduced-motion:reduce){
   .floating-nav .nav-link{transition:none!important}
 }
+
+
+/* Navegación 2026 — minimalismo translúcido y foco central */
+.site-header .main-nav .nav-link{font-size:15px;letter-spacing:-.015em}
+.site-header .main-nav{gap:clamp(18px,2.2vw,34px)}
+.floating-nav{
+  top:18px;left:50%;width:min(900px,calc(100vw - 48px));padding:7px;
+  border:1px solid color-mix(in srgb,var(--border) 70%,transparent);
+  border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);
+  box-shadow:0 10px 36px rgba(15,25,45,.10),inset 0 1px 0 rgba(255,255,255,.5);
+  backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35);
+}
+.floating-nav-track{display:flex;align-items:center;justify-content:center;gap:7px;overflow-x:auto;scrollbar-width:none}
+.floating-nav-track::-webkit-scrollbar{display:none}
+.floating-nav .nav-link{padding:12px 17px;font-size:14px;letter-spacing:-.01em;border-radius:999px;transition:background .2s,color .2s,transform .25s}
+.floating-nav .nav-link:hover,.floating-nav .nav-link:focus-visible{background:var(--section);outline:none}
+.floating-nav .nav-link[aria-current=page]{background:var(--ink);color:var(--bg)}
+.floating-nav .nav-link:after{display:none!important}
+@media(min-width:761px){
+  .site-header .main-nav .nav-link{font-size:15px}
+  .floating-nav{width:min(960px,calc(100vw - 64px))}
+  .floating-nav .nav-link{font-size:15px;padding:13px 19px}
+}
+@media(max-width:760px){
+  .floating-nav{
+    top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:50%;
+    width:calc(100vw - 30px);max-width:520px;padding:7px 0;
+    border-radius:24px;overflow:hidden;
+    background:color-mix(in srgb,var(--bg) 72%,transparent);
+    box-shadow:0 12px 34px rgba(10,20,35,.16),inset 0 1px 0 rgba(255,255,255,.55);
+    transform:translate(-50%,18px);
+  }
+  .floating-nav.is-visible{transform:translate(-50%,0)}
+  .floating-nav:before,.floating-nav:after{
+    content:"";position:absolute;z-index:2;top:0;bottom:0;width:54px;pointer-events:none;
+    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  }
+  .floating-nav:before{left:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 75%,transparent),transparent)}
+  .floating-nav:after{right:0;background:linear-gradient(270deg,color-mix(in srgb,var(--bg) 75%,transparent),transparent)}
+  .floating-nav-track{
+    justify-content:flex-start;gap:0;padding:10px 33.333%;
+    overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;
+    scroll-snap-type:x mandatory;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .floating-nav .nav-link{
+    flex:0 0 33.333%;min-width:0;min-height:48px;padding:0 7px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    white-space:nowrap;overflow:visible;font-size:11px;opacity:.42;
+    filter:blur(1.2px);transform:scale(.82);scroll-snap-align:center;
+    color:var(--ink);background:transparent!important;
+    transition:opacity .25s ease,filter .25s ease,transform .28s cubic-bezier(.2,.75,.25,1),color .2s;
+  }
+  .floating-nav .nav-link.is-center{
+    opacity:1;filter:blur(0);transform:scale(1.12);
+    color:var(--blue);font-size:13px;font-weight:700;
+  }
+  .floating-nav .nav-link[aria-current=page]{color:var(--blue)}
+  .floating-nav .nav-link:after{display:none!important}
+  body{padding-bottom:96px}
+}
+@media(max-width:420px){
+  .floating-nav{width:calc(100vw - 24px)}
+  .floating-nav-track{padding-inline:33.333%}
+  .floating-nav .nav-link{font-size:10px}
+  .floating-nav .nav-link.is-center{font-size:12px}
+}
