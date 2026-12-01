@@ -238,11 +238,51 @@
       const item = original.cloneNode(true);
       item.classList.remove('active');
       item.removeAttribute('aria-current');
-      item.addEventListener('click', () => floating.classList.remove('is-visible'));
       track.append(item);
     });
+    // En móvil, triplica el recorrido para crear una cinta circular que nunca termina.
+    const originalItems = Array.from(track.children);
+    const loopCopies = document.createElement('div');
+    loopCopies.className = 'floating-nav-loop-copy';
+    originalItems.forEach((item) => {
+      const copy = item.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.setAttribute('tabindex', '-1');
+      copy.querySelectorAll('*').forEach((child) => child.setAttribute('tabindex', '-1'));
+      loopCopies.append(copy);
+    });
+    const secondCopies = loopCopies.cloneNode(true);
+    secondCopies.querySelectorAll('a').forEach((link) => link.setAttribute('tabindex', '-1'));
+    track.append(...Array.from(loopCopies.children), ...originalItems.map((item) => item.cloneNode(true)), ...Array.from(secondCopies.children));
     floating.append(track);
     document.body.append(floating);
+    let loopSegment = 0;
+    let recentering = false;
+    const centerLoop = () => {
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        loopSegment = track.scrollWidth / 3;
+        track.scrollLeft = loopSegment;
+      } else {
+        track.scrollLeft = 0;
+      }
+    };
+    track.addEventListener('scroll', () => {
+      if (!window.matchMedia('(max-width: 760px)').matches || !loopSegment || recentering) return;
+      if (track.scrollLeft < loopSegment * .5) {
+        recentering = true;
+        track.scrollLeft += loopSegment;
+        recentering = false;
+      } else if (track.scrollLeft > loopSegment * 1.5) {
+        recentering = true;
+        track.scrollLeft -= loopSegment;
+        recentering = false;
+      }
+    }, { passive: true });
+    floating.addEventListener('click', (event) => {
+      if (event.target.closest('a')) floating.classList.remove('is-visible');
+    });
+    window.addEventListener('resize', centerLoop, { passive: true });
+    requestAnimationFrame(centerLoop);
     const updateFloating = () => {
       floating.classList.toggle('is-visible', window.scrollY > Math.max(110, header.offsetHeight * .65));
       const current = window.location.pathname.split('/').pop() || 'index.html';
