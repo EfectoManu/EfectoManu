@@ -338,4 +338,62 @@ if (!document.querySelector('.social-rail')) {
   }
 
 
+
+  // Indicador de progreso del recorrido.
+  if (!document.querySelector('.scroll-progress')) {
+    const progress = document.createElement('div');
+    progress.className = 'scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    progress.innerHTML = '<span></span>';
+    document.body.append(progress);
+    const fill = progress.firstElementChild;
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  }
+
+  // Revelado con profundidad y parallax sutil en la portada móvil.
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('main section, .work-card, .lab-card, .contact-inner, .site-footer');
+    targets.forEach((node) => node.classList.add('em-reveal'));
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-in-view'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
+    targets.forEach((node) => observer.observe(node));
+
+    // Resalte solo la tarjeta completa, nunca los contenedores internos de texto.
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      const focusTargets = document.querySelectorAll('main .service-tile, main .services-work-card, main .work-card, main .lab-card, main .home-slide');
+      const focusObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('em-center-focus', entry.isIntersecting && entry.intersectionRatio >= 0.34);
+        });
+      }, { root: null, rootMargin: '-32% 0px -32% 0px', threshold: [0, 0.34, 0.55, 0.75] });
+      focusTargets.forEach((node) => focusObserver.observe(node));
+    }
+
+    const heroMedia = document.querySelector('.hero-media');
+    if (heroMedia && window.matchMedia('(max-width: 760px)').matches) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          heroMedia.style.transform = 'translate3d(0,' + Math.min(window.scrollY, window.innerHeight) * .12 + 'px,0) scale(1.035)';
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  }
+
+
 })();
