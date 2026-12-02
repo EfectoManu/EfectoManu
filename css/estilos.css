@@ -519,3 +519,34 @@ textarea:focus-visible {
 @media(max-width:390px){.floating-nav .nav-link{font-size:9.5px!important}}
 @media(prefers-reduced-motion:reduce){.floating-nav-track{scroll-behavior:auto!important}.floating-nav .nav-link{transition:none!important}}
 \n\n/* Restauración del foco visual en tarjetas completas; nunca sobre el texto interior. */\n@media(max-width:760px) and (prefers-reduced-motion:no-preference){\n  main .service-tile,main .services-work-card,main .work-card,main .lab-card,main .home-slide{\n    transition:transform .34s cubic-bezier(.2,.75,.25,1),border-color .28s ease,box-shadow .28s ease!important;\n    will-change:transform;\n  }\n  main .service-tile.em-center-focus,main .services-work-card.em-center-focus,main .work-card.em-center-focus,main .lab-card.em-center-focus,main .home-slide.em-center-focus{\n    transform:translateY(-2px) scale(1.012)!important;\n    border-color:var(--yellow)!important;\n    box-shadow:0 10px 26px rgba(0,0,0,.10),0 0 0 1px color-mix(in srgb,var(--yellow) 30%,transparent)!important;\n  }\n}\n@media(max-width:760px) and (prefers-reduced-motion:reduce){\n  main .service-tile.em-center-focus,main .services-work-card.em-center-focus,main .work-card.em-center-focus,main .lab-card.em-center-focus,main .home-slide.em-center-focus{transform:none!important;box-shadow:none!important}\n}\n
+
+/* Barra móvil compacta: conserva el carrusel de cinco opciones sin ocupar demasiado espacio. */
+@media(max-width:760px){
+  .floating-nav{
+    width:calc(100vw - 44px)!important;
+    max-width:460px!important;
+    padding:4px!important;
+    border-radius:16px!important;
+    bottom:max(10px,env(safe-area-inset-bottom))!important;
+  }
+  .floating-nav-track{
+    gap:2px!important;
+    padding:1px 0!important;
+    scroll-padding-inline:40%!important;
+  }
+  .floating-nav .nav-link{
+    flex:0 0 20%!important;
+    width:20%!important;
+    min-height:42px!important;
+    padding:7px 2px!important;
+    border-radius:11px!important;
+    font-size:10px!important;
+    line-height:1.1!important;
+  }
+  .floating-nav .nav-link.is-centered{transform:scale(1.045)!important}
+  body{padding-bottom:72px!important}
+}
+@media(max-width:390px){
+  .floating-nav{width:calc(100vw - 32px)!important}
+  .floating-nav .nav-link{font-size:9px!important}
+}
