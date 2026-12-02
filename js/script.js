@@ -235,7 +235,7 @@
     const track = document.createElement('div');
     track.className = 'floating-nav-track';
     const originals = Array.from(primaryNav.querySelectorAll('a.nav-link'));
-    const path = window.location.pathname.replace(/\\/+$/, '') || '/';
+    const path = '/' + window.location.pathname.split('/').filter(Boolean).join('/');
     const current = path.split('/').pop() || 'index.html';
     const routeAliases = [
       ['/servicios/', 'servicios-creativos.html'],
@@ -368,7 +368,16 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
     targets.forEach((node) => observer.observe(node));
 
-    // Sin resaltado automático sobre tarjetas o bloques de texto.
+    // Resalte solo la tarjeta completa, nunca los contenedores internos de texto.
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      const focusTargets = document.querySelectorAll('main .service-tile, main .services-work-card, main .work-card, main .lab-card, main .home-slide');
+      const focusObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('em-center-focus', entry.isIntersecting && entry.intersectionRatio >= 0.34);
+        });
+      }, { root: null, rootMargin: '-32% 0px -32% 0px', threshold: [0, 0.34, 0.55, 0.75] });
+      focusTargets.forEach((node) => focusObserver.observe(node));
+    }
 
     const heroMedia = document.querySelector('.hero-media');
     if (heroMedia && window.matchMedia('(max-width: 760px)').matches) {
