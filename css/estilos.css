@@ -201,3 +201,17 @@ textarea:focus-visible {
 }
 @media(max-width:390px){.floating-nav{width:calc(100vw - 32px)}.floating-nav .nav-link{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.floating-nav,.floating-nav .nav-link,.floating-nav-track{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Navegación móvil editorial: etiquetas legibles, casi todas a la vista y sin competir con el contenido. */
+@media(max-width:760px){
+  .floating-nav{top:auto!important;bottom:max(9px,env(safe-area-inset-bottom))!important;left:50%!important;width:calc(100vw - 24px)!important;max-width:520px!important;padding:4px!important;border-radius:14px!important;background:color-mix(in srgb,var(--bg) 88%,transparent)!important;border:1px solid color-mix(in srgb,var(--border) 65%,transparent)!important;box-shadow:0 5px 20px rgba(0,0,0,.09)!important;backdrop-filter:blur(12px) saturate(1.15)!important;-webkit-backdrop-filter:blur(12px) saturate(1.15)!important}
+  .floating-nav-track{justify-content:flex-start!important;gap:1px!important;padding:1px 0!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity!important;scroll-padding-inline:42%!important;scroll-behavior:smooth!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x!important}
+  .floating-nav .nav-link{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:36px!important;padding:8px 7px!important;border:0!important;border-radius:9px!important;font:500 10.5px/1 "Space Grotesk",sans-serif!important;letter-spacing:-.025em!important;white-space:nowrap!important;text-align:center!important;color:var(--ink)!important;background:transparent!important;box-shadow:none!important;scroll-snap-align:center!important;transition:background-color .2s ease,color .2s ease,transform .2s ease!important}
+  .floating-nav .nav-link.is-centered{transform:scale(1.035)!important;font-weight:650!important}
+  .floating-nav .nav-link.is-current-page{background:color-mix(in srgb,var(--yellow) 82%,transparent)!important;color:#151515!important}
+  .floating-nav .nav-link:focus-visible{outline:1px solid var(--yellow)!important;outline-offset:-2px!important}
+  body{padding-bottom:64px!important}
+}
+@media(max-width:380px){.floating-nav .nav-link{padding-inline:6px!important;font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.floating-nav-track{scroll-behavior:auto!important}}
