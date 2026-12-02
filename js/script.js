@@ -250,7 +250,7 @@
       const item = original.cloneNode(true);
       item.classList.remove('active');
       item.removeAttribute('aria-current');
-      item.classList.toggle('is-current-page', index === currentIndex);
+      item.classList.toggle('is-current-page', index === currentIndex && (copy === '2' || copy === '0'));
       item.dataset.navIndex = String(index);
       item.dataset.navCopy = copy;
       item.addEventListener('click', () => {
