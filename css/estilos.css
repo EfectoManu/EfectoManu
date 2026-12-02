@@ -286,3 +286,47 @@ textarea:focus-visible {
 
 
 /* Navegación flotante glass: accesible, horizontal y persistente durante el recorrido */
+
+
+/* EXPERIENCIA MOVIL RESTAURADA — navegación glass, foco al deslizar y microinteracciones */
+.scroll-progress{position:fixed;z-index:90;top:0;left:0;width:100%;height:3px;pointer-events:none;background:transparent}
+.scroll-progress span{display:block;width:100%;height:100%;background:var(--yellow);transform:scaleX(0);transform-origin:left center;will-change:transform;box-shadow:0 0 12px color-mix(in srgb,var(--yellow) 65%,transparent)}
+.em-reveal{opacity:0;transform:translate3d(0,24px,0) scale(.985);transition:opacity .72s ease,transform .82s cubic-bezier(.2,.7,.2,1)}
+.em-reveal.is-in-view{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.work-card.em-reveal,.lab-card.em-reveal{transition:opacity .72s ease,transform .82s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .32s ease}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .work-card,.lab-card,.home-slide,.u30-season-card,.u30-episode,.service-tile,.services-work-card{transition:transform .38s cubic-bezier(.2,.7,.2,1),opacity .38s ease,box-shadow .38s ease,border-color .38s ease;will-change:transform}
+  main .em-center-focus{transform:translateY(-3px) scale(1.018)!important;opacity:1!important;border-color:var(--yellow)!important;box-shadow:0 16px 38px rgba(0,0,0,.14),0 0 0 1px color-mix(in srgb,var(--yellow) 35%,transparent)!important;z-index:2;position:relative}
+  main .em-center-near{opacity:.82}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){main .em-center-focus,main .em-center-near{transform:none!important;opacity:1!important;box-shadow:none!important}}
+
+/* Glass nav: aparece al avanzar; en móvil funciona como carrusel infinito con el elemento central destacado. */
+.floating-nav{z-index:75!important;border:1px solid color-mix(in srgb,var(--border) 72%,transparent)!important;background:color-mix(in srgb,var(--bg) 78%,transparent)!important;box-shadow:0 14px 44px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.22)!important;backdrop-filter:blur(22px) saturate(1.45)!important;-webkit-backdrop-filter:blur(22px) saturate(1.45)!important}
+.floating-nav .nav-link{transition:transform .26s ease,background .26s ease,color .26s ease,border-color .26s ease!important}
+@media(max-width:760px){
+  .floating-nav{top:auto!important;bottom:max(12px,env(safe-area-inset-bottom))!important;left:50%!important;width:calc(100vw - 24px)!important;max-width:560px!important;padding:7px!important;border-radius:20px!important;overflow:hidden!important;transform:translate(-50%,18px)!important}
+  .floating-nav.is-visible{transform:translate(-50%,0)!important}
+  .floating-nav-track{width:100%!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:26%!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;touch-action:pan-x!important;padding:3px 0!important}
+  .floating-nav-track::-webkit-scrollbar{display:none!important}
+  .floating-nav .nav-link{display:flex!important;flex:0 0 48%!important;width:48%!important;min-width:0!important;max-width:none!important;min-height:54px!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important;padding:11px 7px!important;border:1px solid transparent!important;border-radius:14px!important;font:500 12px/1.2 "Space Grotesk",sans-serif!important;color:var(--ink)!important;opacity:1!important;scroll-snap-align:center!important}
+  .floating-nav .nav-link.is-centered{transform:scale(1.07)!important;font-weight:700!important}
+  .floating-nav .nav-link.is-current-page{background:var(--yellow)!important;border-color:color-mix(in srgb,var(--yellow) 72%,#fff)!important;color:#111!important;box-shadow:0 5px 16px color-mix(in srgb,var(--yellow) 25%,transparent)!important}
+  body{padding-bottom:100px!important}
+}
+
+/* Redes sociales: rail derecho persistente con iconos amplios y pulso de luz sutil. */
+.social-rail{left:auto!important;right:max(18px,env(safe-area-inset-right))!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;z-index:85!important;gap:11px!important;padding:15px 10px!important;border-width:1.5px!important;flex-direction:column!important;animation:social-frame-pulse 5.8s ease-in-out infinite}
+.social-rail a{width:44px!important;height:44px!important}
+.social-rail svg{width:23px!important;height:23px!important;stroke-width:1.9!important}
+.social-rail-label{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;margin:0 0 3px!important}
+.social-rail a span{display:block!important}
+@keyframes social-frame-pulse{0%,72%,100%{box-shadow:0 12px 34px rgba(0,0,0,.14),0 0 0 0 rgba(225,181,26,0)}80%{box-shadow:0 12px 34px rgba(0,0,0,.16),0 0 0 4px rgba(225,181,26,.22),0 0 22px rgba(225,181,26,.32)}88%{box-shadow:0 12px 34px rgba(0,0,0,.14),0 0 0 1px rgba(225,181,26,.12),0 0 10px rgba(225,181,26,.18)}}
+@media(max-width:760px){
+  .social-rail{right:max(7px,env(safe-area-inset-right))!important;left:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;gap:7px!important;padding:9px 6px!important;min-height:0!important;border-radius:999px!important;background:color-mix(in srgb,var(--bg) 94%,transparent)!important}
+  .social-rail-label{display:none!important}
+  .social-rail a{width:38px!important;height:38px!important}
+  .social-rail svg{width:22px!important;height:22px!important}
+  .social-rail a span{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.scroll-progress span{box-shadow:none}.em-reveal,.em-reveal.is-in-view,.floating-nav,.floating-nav .nav-link{transition:none!important;transform:none!important}.social-rail{animation:none!important}}
