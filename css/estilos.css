@@ -468,3 +468,41 @@ textarea:focus-visible {
   main [class*="-tile"].em-center-focus,
   main [class*="-item"].em-center-focus{transform:none!important;box-shadow:none!important}
 }
+
+
+/* Carrusel móvil refinado: cinco elementos visibles, extremos insinuados y desplazamiento fluido. */
+@media(max-width:760px){
+  .floating-nav-track{
+    gap:5px!important;
+    scroll-snap-type:x proximity!important;
+    scroll-behavior:smooth!important;
+    scroll-padding-inline:36%!important;
+    padding:4px 0!important;
+    touch-action:pan-x!important;
+  }
+  .floating-nav .nav-link{
+    flex:0 0 27%!important;
+    width:27%!important;
+    min-height:52px!important;
+    padding:10px 4px!important;
+    border-radius:13px!important;
+    font-size:11px!important;
+    letter-spacing:-.015em!important;
+    scroll-snap-align:center!important;
+    transition:transform .32s cubic-bezier(.22,.8,.25,1),background-color .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease!important;
+  }
+  .floating-nav .nav-link.is-centered{
+    transform:scale(1.07)!important;
+    font-weight:700!important;
+  }
+  .floating-nav .nav-link.is-current-page{
+    box-shadow:0 4px 13px color-mix(in srgb,var(--yellow) 22%,transparent)!important;
+  }
+}
+@media(max-width:420px){
+  .floating-nav .nav-link{font-size:10px!important;padding-inline:2px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .floating-nav-track{scroll-behavior:auto!important}
+  .floating-nav .nav-link{transition:none!important}
+}
