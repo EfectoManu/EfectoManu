@@ -225,7 +225,7 @@
   }
 
 
-  // Navegación flotante: escritorio tradicional y carrusel infinito centrado en móvil.
+  // Navegación flotante: menú móvil continuo, con página actual centrada.
   const header = document.querySelector('.site-header');
   const primaryNav = document.querySelector('.main-nav');
   if (header && primaryNav && !document.querySelector('.floating-nav')) {
@@ -235,90 +235,92 @@
     const track = document.createElement('div');
     track.className = 'floating-nav-track';
     const originals = Array.from(primaryNav.querySelectorAll('a.nav-link'));
-    const current = window.location.pathname.split('/').pop() || 'index.html';
+    const path = window.location.pathname.replace(/\\/+$/, '') || '/';
+    const current = path.split('/').pop() || 'index.html';
+    const routeAliases = [
+      ['/servicios/', 'servicios-creativos.html'],
+      ['/proyectos/', 'proyectos.html'],
+      ['/producciones/', 'producciones.html'],
+      ['/laboratorio/', 'lab.html']
+    ];
+    let activeHref = null;
+    for (const [prefix, href] of routeAliases) if (path.includes(prefix)) activeHref = href;
+    if (!activeHref) activeHref = current;
     const currentIndex = Math.max(0, originals.findIndex((link) => {
       const href = link.getAttribute('href') || '';
-      return href.split('/').pop().split('#')[0] === current ||
-        (current === 'index.html' && href.includes('#inicio'));
+      const file = href.split('/').pop().split('#')[0];
+      return file === activeHref || (activeHref === 'index.html' && href.includes('#inicio'));
     }));
     const mobileQuery = window.matchMedia('(max-width: 760px)');
     let loopReady = false;
     let recentering = false;
-    let scrollTimer = 0;
+    let settleTimer = 0;
 
-    const appendItem = (original, index, copy) => {
+    const addItem = (original, index, copy) => {
       const item = original.cloneNode(true);
       item.classList.remove('active');
       item.removeAttribute('aria-current');
       item.classList.toggle('is-current-page', index === currentIndex && (copy === '2' || copy === '0'));
       item.dataset.navIndex = String(index);
       item.dataset.navCopy = copy;
-      item.addEventListener('click', () => {
-        const href = item.getAttribute('href') || '';
-        if (href.split('/').pop().split('#')[0] === current ||
-            (current === 'index.html' && href.includes('#inicio'))) {
-          floating.classList.remove('is-visible');
-        }
-      });
       track.append(item);
+    };
+
+    const centerItem = (item, behavior = 'auto') => {
+      if (!item) return;
+      const left = item.offsetLeft + item.offsetWidth / 2 - track.clientWidth / 2;
+      track.scrollTo({ left, behavior });
     };
 
     const buildMobileLoop = () => {
       if (!mobileQuery.matches || loopReady) return;
       track.replaceChildren();
-      for (let copy = 0; copy < 5; copy++) {
-        originals.forEach((link, index) => appendItem(link, index, String(copy)));
-      }
+      for (let copy = 0; copy < 5; copy++) originals.forEach((link, index) => addItem(link, index, String(copy)));
       loopReady = true;
       requestAnimationFrame(() => {
-        const currentItem = track.querySelector('[data-nav-copy="2"][data-nav-index="' + currentIndex + '"]');
-        if (currentItem) track.scrollLeft = currentItem.offsetLeft + currentItem.offsetWidth / 2 - track.clientWidth / 2;
+        const active = track.querySelector('[data-nav-copy="2"][data-nav-index="' + currentIndex + '"]');
+        centerItem(active, 'auto');
         updateCenteredItem();
       });
     };
 
     const updateCenteredItem = () => {
-      if (!mobileQuery.matches || !loopReady) return;
+      if (!mobileQuery.matches || !loopReady || recentering) return;
       const center = track.scrollLeft + track.clientWidth / 2;
       let nearest = null, distance = Infinity;
       track.querySelectorAll('.nav-link').forEach((item) => {
-        const itemCenter = item.offsetLeft + item.offsetWidth / 2;
-        const delta = Math.abs(itemCenter - center);
-        if (delta < distance) { distance = delta; nearest = item; }
+        const delta = Math.abs(item.offsetLeft + item.offsetWidth / 2 - center);
+        if (delta < distance) { nearest = item; distance = delta; }
       });
-      track.querySelectorAll('.nav-link').forEach((item) => {
-        const selected = item === nearest;
-        item.classList.toggle('is-centered', selected);
-      });
-      if (nearest && !recentering) {
-        const copy = Number(nearest.dataset.navCopy);
-        if (copy === 0 || copy === 4) {
-          recentering = true;
-          const index = Number(nearest.dataset.navIndex);
-          const middle = track.querySelector('[data-nav-copy="2"][data-nav-index="' + index + '"]');
-          if (middle) track.scrollLeft += middle.offsetLeft - nearest.offsetLeft;
-          requestAnimationFrame(() => { recentering = false; });
-        }
+      track.querySelectorAll('.nav-link').forEach((item) => item.classList.toggle('is-centered', item === nearest));
+      if (!nearest) return;
+      const copy = Number(nearest.dataset.navCopy);
+      if (copy === 0 || copy === 4) {
+        recentering = true;
+        const index = nearest.dataset.navIndex;
+        const middle = track.querySelector('[data-nav-copy="2"][data-nav-index="' + index + '"]');
+        if (middle) track.scrollLeft += middle.offsetLeft - nearest.offsetLeft;
+        requestAnimationFrame(() => { recentering = false; });
       }
     };
 
     if (mobileQuery.matches) buildMobileLoop();
-    else originals.forEach((link, index) => appendItem(link, index, '0'));
-
+    else originals.forEach((link, index) => addItem(link, index, '0'));
     floating.append(track);
     document.body.append(floating);
+
+    // Los enlaces conservan navegación nativa: un toque basta, sin interceptar el clic.
     track.addEventListener('scroll', () => {
       if (!mobileQuery.matches) return;
-      updateCenteredItem();
-      window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(updateCenteredItem, 90);
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(updateCenteredItem, 140);
     }, { passive: true });
 
     mobileQuery.addEventListener?.('change', () => {
       loopReady = false;
       track.replaceChildren();
       if (mobileQuery.matches) buildMobileLoop();
-      else originals.forEach((link, index) => appendItem(link, index, '0'));
+      else originals.forEach((link, index) => addItem(link, index, '0'));
     });
 
     const updateFloating = () => {
@@ -366,23 +368,7 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
     targets.forEach((node) => observer.observe(node));
 
-    // Resalte discreto: solo escala y borde, sin desenfoque ni opacidad en las tarjetas.
-    if (window.matchMedia('(max-width: 760px)').matches) {
-      const focusTargets = document.querySelectorAll(
-        'main [class*="-card"], main [class*="-tile"], main [class*="-item"], ' +
-        'main .card-grid > *, main [class*="-grid"] > article'
-      );
-      const focusObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle('em-center-focus', entry.isIntersecting && entry.intersectionRatio >= 0.34);
-        });
-      }, {
-        root: null,
-        rootMargin: '-34% 0px -34% 0px',
-        threshold: [0, 0.34, 0.55, 0.75]
-      });
-      focusTargets.forEach((node) => focusObserver.observe(node));
-    }
+    // Sin resaltado automático sobre tarjetas o bloques de texto.
 
     const heroMedia = document.querySelector('.hero-media');
     if (heroMedia && window.matchMedia('(max-width: 760px)').matches) {
