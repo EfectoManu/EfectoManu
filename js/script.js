@@ -250,6 +250,7 @@
       const item = original.cloneNode(true);
       item.classList.remove('active');
       item.removeAttribute('aria-current');
+      item.classList.toggle('is-current-page', index === currentIndex);
       item.dataset.navIndex = String(index);
       item.dataset.navCopy = copy;
       item.addEventListener('click', () => {
@@ -288,8 +289,6 @@
       track.querySelectorAll('.nav-link').forEach((item) => {
         const selected = item === nearest;
         item.classList.toggle('is-centered', selected);
-        if (selected) item.setAttribute('aria-current', 'page');
-        else item.removeAttribute('aria-current');
       });
       if (nearest && !recentering) {
         const copy = Number(nearest.dataset.navCopy);
@@ -367,31 +366,20 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
     targets.forEach((node) => observer.observe(node));
 
-    // Foco dinámico: el módulo más cercano al centro de la pantalla destaca
-    // al desplazarse en ambas direcciones, sin bloquear el scroll.
+    // Resalte discreto: solo escala y borde, sin desenfoque ni opacidad en las tarjetas.
     if (window.matchMedia('(max-width: 760px)').matches) {
       const focusTargets = document.querySelectorAll(
-        '.work-card, .lab-card, .home-slide, .u30-season-card, .u30-episode, ' +
-        '.service-tile, .services-work-card, .selected-card, .portfolio-card, ' +
-        '.editorial-item, .editorial-youtube, .project-card, .production-card, ' +
-        '.store-card, .product-card, .service-card, .services-card, .feature-card, ' +
-        '.content-card, .info-card, .lab-project, .u30-episode, .u30-season-card, ' +
         'main [class*="-card"], main [class*="-tile"], main [class*="-item"], ' +
         'main .card-grid > *, main [class*="-grid"] > article'
       );
       const focusObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          entry.target.classList.toggle('em-center-near', entry.isIntersecting);
-          if (entry.isIntersecting) {
-            entry.target.classList.toggle('em-center-focus', entry.intersectionRatio >= 0.34);
-          } else {
-            entry.target.classList.remove('em-center-focus');
-          }
+          entry.target.classList.toggle('em-center-focus', entry.isIntersecting && entry.intersectionRatio >= 0.34);
         });
       }, {
         root: null,
         rootMargin: '-34% 0px -34% 0px',
-        threshold: [0, 0.18, 0.34, 0.55, 0.75]
+        threshold: [0, 0.34, 0.55, 0.75]
       });
       focusTargets.forEach((node) => focusObserver.observe(node));
     }
