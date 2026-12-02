@@ -292,7 +292,7 @@
       });
       if (nearest && !recentering) {
         const copy = Number(nearest.dataset.navCopy);
-        if (copy <= 1 || copy >= 3) {
+        if (copy === 0 || copy === 4) {
           recentering = true;
           const index = Number(nearest.dataset.navIndex);
           const middle = track.querySelector('[data-nav-copy="2"][data-nav-index="' + index + '"]');
