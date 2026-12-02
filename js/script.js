@@ -375,7 +375,9 @@
         '.service-tile, .services-work-card, .selected-card, .portfolio-card, ' +
         '.editorial-item, .editorial-youtube, .project-card, .production-card, ' +
         '.store-card, .product-card, .service-card, .services-card, .feature-card, ' +
-        '.content-card, .info-card, .lab-project, .u30-episode, .u30-season-card'
+        '.content-card, .info-card, .lab-project, .u30-episode, .u30-season-card, ' +
+        'main [class*="-card"], main [class*="-tile"], main [class*="-item"], ' +
+        'main .card-grid > *, main [class*="-grid"] > article'
       );
       const focusObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
