@@ -181,3 +181,23 @@ textarea:focus-visible {
  .social-link-row{min-height:42px}
  .contact-social .social-link-row{min-height:40px}
 }
+
+
+/* Navegación flotante compacta para la versión oficial. */
+.floating-nav{position:fixed;z-index:60;top:14px;left:50%;width:min(920px,calc(100vw - 32px));padding:6px;transform:translate(-50%,-18px);opacity:0;visibility:hidden;pointer-events:none;border:1px solid color-mix(in srgb,var(--border) 80%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);box-shadow:0 12px 34px rgba(0,0,0,.14);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.75,.25,1),visibility .25s}
+.floating-nav.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.floating-nav-track{display:flex;align-items:center;justify-content:center;gap:3px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.floating-nav-track::-webkit-scrollbar{display:none}
+.floating-nav .nav-link{display:block;flex:0 0 auto;padding:10px 13px;border-radius:999px;color:var(--ink);font:600 12px/1.2 "Space Grotesk",sans-serif;white-space:nowrap;text-decoration:none}
+.floating-nav .nav-link:after{display:none!important}
+.floating-nav .nav-link:hover,.floating-nav .nav-link:focus-visible{background:var(--section);outline:none}
+.floating-nav .nav-link.is-current-page,.floating-nav .nav-link[aria-current="page"]{background:var(--yellow);color:#111}
+@media(max-width:760px){
+ .floating-nav{top:auto;bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 44px);max-width:460px;padding:4px;border-radius:16px}
+ .floating-nav-track{justify-content:flex-start;gap:2px;padding:1px 0;scroll-padding-inline:40%;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+ .floating-nav .nav-link{flex:0 0 20%;width:20%;min-width:0;min-height:42px;padding:7px 2px;border-radius:11px;font-size:10px;line-height:1.1;text-align:center;white-space:normal;scroll-snap-align:center;transition:transform .25s ease,background-color .22s ease,color .22s ease}
+ .floating-nav .nav-link.is-centered{transform:scale(1.045);font-weight:700}
+ body{padding-bottom:72px}
+}
+@media(max-width:390px){.floating-nav{width:calc(100vw - 32px)}.floating-nav .nav-link{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.floating-nav,.floating-nav .nav-link,.floating-nav-track{transition:none!important;scroll-behavior:auto!important}}
