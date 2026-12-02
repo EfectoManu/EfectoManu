@@ -329,3 +329,56 @@ textarea:focus-visible {
   .floating-nav .nav-link{font-size:11px;padding:11px 12px}
   body{padding-bottom:82px}
 }
+
+
+/* Redes siempre a la derecha; la navegación inferior móvil permanece independiente. */
+.social-rail{
+  left:auto!important;
+  right:max(14px,env(safe-area-inset-right))!important;
+  top:50%!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+  flex-direction:column!important;
+  border-radius:999px!important;
+  z-index:80!important;
+}
+.social-rail-label{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;margin:0 0 3px!important}
+.social-rail a span{display:block!important}
+@media(max-width:760px){
+  .social-rail{
+    right:max(7px,env(safe-area-inset-right))!important;
+    left:auto!important;
+    top:50%!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    gap:5px!important;
+    padding:7px 5px!important;
+    min-height:0!important;
+    background:color-mix(in srgb,var(--bg) 92%,transparent)!important;
+  }
+  .social-rail-label{display:none!important}
+  .social-rail a{width:34px!important;height:34px!important}
+  .social-rail svg{width:19px!important;height:19px!important}
+  .social-rail a span{display:none!important}
+  body{padding-bottom:82px}
+}
+
+/* En móvil, la tarjeta que cruza el centro gana foco; las vecinas bajan suavemente. */
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .work-card,.lab-card,.home-slide,.u30-season-card,.u30-episode{
+    transition:transform .38s cubic-bezier(.2,.7,.2,1),filter .38s ease,opacity .38s ease,box-shadow .38s ease,border-color .38s ease;
+    will-change:transform,filter;
+  }
+  .em-center-focus{
+    transform:translateY(-3px) scale(1.018)!important;
+    filter:blur(0)!important;
+    opacity:1!important;
+    border-color:var(--yellow)!important;
+    box-shadow:0 16px 38px rgba(0,0,0,.14),0 0 0 1px color-mix(in srgb,var(--yellow) 35%,transparent)!important;
+    z-index:2;
+  }
+  .em-center-near{filter:blur(.45px);opacity:.78}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  .em-center-focus,.em-center-near{filter:none!important;transform:none!important;opacity:1!important;box-shadow:none!important}
+}
