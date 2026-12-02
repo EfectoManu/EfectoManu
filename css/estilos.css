@@ -382,3 +382,108 @@ textarea:focus-visible {
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
   .em-center-focus,.em-center-near{filter:none!important;transform:none!important;opacity:1!important;box-shadow:none!important}
 }
+
+
+/* Navegación móvil tipo carrusel infinito: una opción protagonista y laterales visibles. */
+@media(max-width:760px){
+  .floating-nav{
+    width:calc(100vw - 24px)!important;
+    max-width:560px!important;
+    padding:7px!important;
+    border-radius:20px!important;
+    overflow:hidden!important;
+    bottom:max(12px,env(safe-area-inset-bottom))!important;
+    box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  }
+  .floating-nav-track{
+    width:100%!important;
+    justify-content:flex-start!important;
+    gap:8px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    scroll-snap-type:x mandatory!important;
+    scroll-padding-inline:21%!important;
+    scrollbar-width:none!important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    padding:2px 0!important;
+  }
+  .floating-nav-track::-webkit-scrollbar{display:none!important}
+  .floating-nav .nav-link{
+    flex:0 0 58%!important;
+    width:58%!important;
+    max-width:none!important;
+    min-height:52px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    white-space:nowrap!important;
+    padding:12px 9px!important;
+    border:1px solid transparent!important;
+    border-radius:14px!important;
+    font:600 13px/1.2 "Space Grotesk",sans-serif!important;
+    color:var(--muted)!important;
+    opacity:.72;
+    scroll-snap-align:center!important;
+    transition:background .28s ease,color .28s ease,opacity .28s ease,transform .28s ease,border-color .28s ease!important;
+  }
+  .floating-nav .nav-link.is-centered{
+    background:var(--yellow)!important;
+    border-color:color-mix(in srgb,var(--yellow) 70%,#fff)!important;
+    color:#111!important;
+    opacity:1!important;
+    transform:scale(1.025);
+    box-shadow:0 5px 18px color-mix(in srgb,var(--yellow) 28%,transparent);
+  }
+  .floating-nav .nav-link:after{display:none!important}
+  body{padding-bottom:100px!important}
+}
+
+/* El mismo lenguaje de foco se aplica a los módulos de todas las páginas. */
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .service-tile,.services-work-card,.selected-card,.portfolio-card,.editorial-item,
+  .editorial-youtube,.project-card,.production-card,.store-card,.product-card,
+  .service-card,.services-card,.feature-card,.content-card,.info-card,.lab-project,
+  .card-grid>* ,[class*="-grid"]>article{
+    transition:transform .38s cubic-bezier(.2,.7,.2,1),filter .38s ease,opacity .38s ease,
+      box-shadow .38s ease,border-color .38s ease;
+    will-change:transform,filter;
+  }
+  .service-tile.em-center-focus,.services-work-card.em-center-focus,
+  .selected-card.em-center-focus,.portfolio-card.em-center-focus,
+  .editorial-item.em-center-focus,.editorial-youtube.em-center-focus,
+  .project-card.em-center-focus,.production-card.em-center-focus,
+  .store-card.em-center-focus,.product-card.em-center-focus,
+  .service-card.em-center-focus,.services-card.em-center-focus,
+  .feature-card.em-center-focus,.content-card.em-center-focus,
+  .info-card.em-center-focus,.lab-project.em-center-focus,
+  .card-grid>.em-center-focus,[class*="-grid"]>article.em-center-focus{
+    transform:translateY(-3px) scale(1.018)!important;
+    filter:blur(0)!important;
+    opacity:1!important;
+    border-color:var(--yellow)!important;
+    box-shadow:0 16px 38px rgba(0,0,0,.14),0 0 0 1px color-mix(in srgb,var(--yellow) 35%,transparent)!important;
+    z-index:2;
+  }
+  .service-tile.em-center-near,.services-work-card.em-center-near,
+  .selected-card.em-center-near,.portfolio-card.em-center-near,
+  .editorial-item.em-center-near,.editorial-youtube.em-center-near,
+  .project-card.em-center-near,.production-card.em-center-near,
+  .store-card.em-center-near,.product-card.em-center-near,
+  .service-card.em-center-near,.services-card.em-center-near,
+  .feature-card.em-center-near,.content-card.em-center-near,
+  .info-card.em-center-near,.lab-project.em-center-near,
+  .card-grid>.em-center-near,[class*="-grid"]>article.em-center-near{
+    filter:blur(.45px);
+    opacity:.78;
+  }
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  .floating-nav .nav-link{opacity:1!important}
+}
+
+/* Servicios: todas las tarjetas comparten la misma superficie visual. */
+.service-featured{background:var(--card)!important}
+.service-tile{border-color:var(--border)}
+.service-tile.em-center-focus{background:var(--card)!important}
