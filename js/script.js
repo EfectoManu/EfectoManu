@@ -204,4 +204,118 @@
       carousel.scrollBy({ left: direction * distance, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   });
+
+  // Navegación flotante: menú móvil continuo, con página actual centrada.
+  const header = document.querySelector('.site-header');
+  const primaryNav = document.querySelector('.main-nav');
+  if (header && primaryNav && !document.querySelector('.floating-nav')) {
+    const floating = document.createElement('nav');
+    floating.className = 'floating-nav';
+    floating.setAttribute('aria-label', 'Explorar EfectoManu');
+    const track = document.createElement('div');
+    track.className = 'floating-nav-track';
+    const originals = Array.from(primaryNav.querySelectorAll('a.nav-link'));
+    const path = '/' + window.location.pathname.split('/').filter(Boolean).join('/');
+    const current = path.split('/').pop() || 'index.html';
+    const routeAliases = [
+      ['/servicios/', 'servicios-creativos.html'],
+      ['/proyectos/', 'proyectos.html'],
+      ['/producciones/', 'producciones.html'],
+      ['/laboratorio/', 'lab.html']
+    ];
+    let activeHref = null;
+    for (const [prefix, href] of routeAliases) if (path.includes(prefix)) activeHref = href;
+    if (!activeHref) activeHref = current;
+    const currentIndex = Math.max(0, originals.findIndex((link) => {
+      const href = link.getAttribute('href') || '';
+      const file = href.split('/').pop().split('#')[0];
+      return file === activeHref || (activeHref === 'index.html' && href.includes('#inicio'));
+    }));
+    const mobileQuery = window.matchMedia('(max-width: 760px)');
+    let loopReady = false;
+    let recentering = false;
+    let settleTimer = 0;
+
+    const addItem = (original, index, copy) => {
+      const item = original.cloneNode(true);
+      item.classList.remove('active');
+      item.removeAttribute('aria-current');
+      item.classList.toggle('is-current-page', index === currentIndex && (copy === '2' || copy === '0'));
+      item.dataset.navIndex = String(index);
+      item.dataset.navCopy = copy;
+      track.append(item);
+    };
+
+    const centerItem = (item, behavior = 'auto') => {
+      if (!item) return;
+      const left = item.offsetLeft + item.offsetWidth / 2 - track.clientWidth / 2;
+      track.scrollTo({ left, behavior });
+    };
+
+    const buildMobileLoop = () => {
+      if (!mobileQuery.matches || loopReady) return;
+      track.replaceChildren();
+      for (let copy = 0; copy < 5; copy++) originals.forEach((link, index) => addItem(link, index, String(copy)));
+      loopReady = true;
+      requestAnimationFrame(() => {
+        const active = track.querySelector('[data-nav-copy="2"][data-nav-index="' + currentIndex + '"]');
+        centerItem(active, 'auto');
+        updateCenteredItem();
+      });
+    };
+
+    const updateCenteredItem = () => {
+      if (!mobileQuery.matches || !loopReady || recentering) return;
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let nearest = null, distance = Infinity;
+      track.querySelectorAll('.nav-link').forEach((item) => {
+        const delta = Math.abs(item.offsetLeft + item.offsetWidth / 2 - center);
+        if (delta < distance) { nearest = item; distance = delta; }
+      });
+      track.querySelectorAll('.nav-link').forEach((item) => item.classList.toggle('is-centered', item === nearest));
+      if (!nearest) return;
+      const copy = Number(nearest.dataset.navCopy);
+      if (copy === 0 || copy === 4) {
+        recentering = true;
+        const index = nearest.dataset.navIndex;
+        const middle = track.querySelector('[data-nav-copy="2"][data-nav-index="' + index + '"]');
+        if (middle) track.scrollLeft += middle.offsetLeft - nearest.offsetLeft;
+        requestAnimationFrame(() => { recentering = false; });
+      }
+    };
+
+    if (mobileQuery.matches) buildMobileLoop();
+    else originals.forEach((link, index) => addItem(link, index, '0'));
+    floating.append(track);
+    document.body.append(floating);
+
+    // Los enlaces conservan navegación nativa: un toque basta, sin interceptar el clic.
+    track.addEventListener('scroll', () => {
+      if (!mobileQuery.matches) return;
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(updateCenteredItem, 140);
+    }, { passive: true });
+
+    mobileQuery.addEventListener?.('change', () => {
+      loopReady = false;
+      track.replaceChildren();
+      if (mobileQuery.matches) buildMobileLoop();
+      else originals.forEach((link, index) => addItem(link, index, '0'));
+    });
+
+    const updateFloating = () => {
+      floating.classList.toggle('is-visible', window.scrollY > Math.max(110, header.offsetHeight * .65));
+      if (!mobileQuery.matches) {
+        track.querySelectorAll('.nav-link').forEach((link) => {
+          const active = Number(link.dataset.navIndex) === currentIndex;
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+      }
+    };
+    window.addEventListener('scroll', updateFloating, { passive: true });
+    updateFloating();
+  }
+
+
 })();
