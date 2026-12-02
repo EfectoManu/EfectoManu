@@ -361,7 +361,7 @@ if (!document.querySelector('.social-rail')) {
 
   // Revelado con profundidad y parallax sutil en la portada móvil.
   if (!reducedMotion && 'IntersectionObserver' in window) {
-    const targets = document.querySelectorAll('main section, .work-card, .lab-card, .contact-inner, .site-footer');
+    const targets = document.querySelectorAll('main section, .work-card, .lab-card, .catalog-card, .production-card, .lab-project-card, .coming-card, .service-tile, .services-work-card, .contact-inner, .site-footer');
     targets.forEach((node) => node.classList.add('em-reveal'));
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
@@ -372,7 +372,7 @@ if (!document.querySelector('.social-rail')) {
 
     // Resalte solo la tarjeta completa, nunca los contenedores internos de texto.
     if (window.matchMedia('(max-width: 760px)').matches) {
-      const focusTargets = document.querySelectorAll('main .service-tile, main .services-work-card, main .work-card, main .lab-card, main .home-slide');
+      const focusTargets = document.querySelectorAll('main .service-tile, main .services-work-card, main .work-card, main .lab-card, main .home-slide, main .catalog-card, main .production-card, main .lab-project-card, main .coming-card');
       const focusObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           entry.target.classList.toggle('em-center-focus', entry.isIntersecting && entry.intersectionRatio >= 0.34);
