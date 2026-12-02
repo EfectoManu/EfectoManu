@@ -330,3 +330,58 @@ textarea:focus-visible {
   .social-rail a span{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.scroll-progress span{box-shadow:none}.em-reveal,.em-reveal.is-in-view,.floating-nav,.floating-nav .nav-link{transition:none!important;transform:none!important}.social-rail{animation:none!important}}
+
+
+/* Ajuste global de experiencia móvil: foco para tarjetas de todas las secciones y menú más compacto. */
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .catalog-card,.production-card,.lab-project-card,.coming-card{
+    transition:transform .38s cubic-bezier(.2,.7,.2,1),opacity .38s ease,box-shadow .38s ease,border-color .38s ease;
+    will-change:transform;
+  }
+  main .catalog-card.em-center-focus,
+  main .production-card.em-center-focus,
+  main .lab-project-card.em-center-focus,
+  main .coming-card.em-center-focus{
+    transform:translateY(-3px) scale(1.018)!important;
+    opacity:1!important;
+    border-color:var(--yellow)!important;
+    box-shadow:0 16px 38px rgba(0,0,0,.14),0 0 0 1px color-mix(in srgb,var(--yellow) 35%,transparent)!important;
+    z-index:2;
+    position:relative;
+  }
+  main .catalog-card.em-center-near,
+  main .production-card.em-center-near,
+  main .lab-project-card.em-center-near,
+  main .coming-card.em-center-near{opacity:.82}
+}
+/* Estado actual siempre reconocible; el menú conserva el lenguaje glass sin parecer un popup. */
+.floating-nav .nav-link.is-current-page{
+  background:var(--yellow)!important;
+  border-color:color-mix(in srgb,var(--yellow) 72%,#fff)!important;
+  color:#111!important;
+  font-weight:700!important;
+  box-shadow:0 4px 13px color-mix(in srgb,var(--yellow) 22%,transparent)!important;
+}
+@media(max-width:760px){
+  .floating-nav{
+    padding:5px!important;
+    border-radius:16px!important;
+  }
+  .floating-nav-track{gap:3px!important;padding:2px 0!important}
+  .floating-nav .nav-link{
+    flex-basis:43%!important;
+    width:43%!important;
+    min-height:43px!important;
+    padding:8px 5px!important;
+    border-radius:11px!important;
+    font-size:11px!important;
+    letter-spacing:-.015em!important;
+  }
+  .floating-nav .nav-link.is-centered{transform:scale(1.045)!important}
+  body{padding-bottom:88px!important}
+}
+@media(min-width:761px){
+  .floating-nav{padding:5px 9px!important}
+  .floating-nav-track{gap:5px!important}
+  .floating-nav .nav-link{padding:8px 10px!important;min-height:38px!important;font-size:12px!important}
+}
