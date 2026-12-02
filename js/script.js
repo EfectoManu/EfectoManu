@@ -287,6 +287,30 @@
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -4% 0px' });
     targets.forEach((node) => observer.observe(node));
+
+    // Foco dinámico: el módulo más cercano al centro de la pantalla destaca
+    // al desplazarse en ambas direcciones, sin bloquear el scroll.
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      const focusTargets = document.querySelectorAll(
+        '.work-card, .lab-card, .home-slide, .u30-season-card, .u30-episode'
+      );
+      const focusObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('em-center-near', entry.isIntersecting);
+          if (entry.isIntersecting) {
+            entry.target.classList.toggle('em-center-focus', entry.intersectionRatio >= 0.34);
+          } else {
+            entry.target.classList.remove('em-center-focus');
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '-34% 0px -34% 0px',
+        threshold: [0, 0.18, 0.34, 0.55, 0.75]
+      });
+      focusTargets.forEach((node) => focusObserver.observe(node));
+    }
+
     const heroMedia = document.querySelector('.hero-media');
     if (heroMedia && window.matchMedia('(max-width: 760px)').matches) {
       let ticking = false;
